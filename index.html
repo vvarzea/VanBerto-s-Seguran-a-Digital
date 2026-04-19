@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>🔒 Segurança Digital — VanBerto's</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800;900&family=Quicksand:wght@600;700&family=Boogaloo&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  --bg:#07101f;
+  --accent:#FFD600;
+  --green:#22d45e;
+  --red:#ff4f6a;
+  --blue:#38b2f5;
+  --purple:#a855f7;
+  --cyan:#00e5ff;
+  --card:#0f1e40;
+  --card2:#1a2d5a;
+  --border:rgba(255,255,255,0.10);
+}
+html,body{width:100%;min-height:100%;background:var(--bg);font-family:'Quicksand',sans-serif;color:#fff;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 80% 60% at 15% 10%,rgba(56,178,245,0.12),transparent),
+    radial-gradient(ellipse 70% 50% at 85% 85%,rgba(168,85,247,0.10),transparent),
+    linear-gradient(160deg,#030a18 0%,#07101f 60%,#0a152a 100%);}
+body::after{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    radial-gradient(1.5px 1.5px at 5% 12%,rgba(255,255,255,0.8),transparent),
+    radial-gradient(1px 1px at 20% 48%,rgba(255,255,200,0.6),transparent),
+    radial-gradient(2px 2px at 35% 8%,rgba(255,255,255,0.7),transparent),
+    radial-gradient(1px 1px at 55% 32%,rgba(200,220,255,0.6),transparent),
+    radial-gradient(1.5px 1.5px at 72% 5%,rgba(255,255,255,0.8),transparent),
+    radial-gradient(1px 1px at 88% 55%,rgba(255,230,150,0.6),transparent),
+    radial-gradient(1px 1px at 42% 72%,rgba(255,255,255,0.6),transparent),
+    radial-gradient(1.5px 1.5px at 93% 28%,rgba(200,200,255,0.7),transparent),
+    radial-gradient(1px 1px at 10% 82%,rgba(255,255,255,0.5),transparent);
+  animation:twinkle 5s ease-in-out infinite alternate;}
+@keyframes twinkle{0%{opacity:.5;}100%{opacity:1;}}
+
+/* ══════════════════════════════════════════
+   ECRÃ: MENU PRINCIPAL — estilo palavras cruzadas
+══════════════════════════════════════════ */
+#menuScreen{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:12px;}
+#menuScreen::before{content:'';position:absolute;inset:0;background:rgba(1,3,12,.93);backdrop-filter:blur(16px);}
+
+.menu-card-wrap{
+  position:relative;z-index:1;
+  background:linear-gradient(155deg,rgba(3,12,36,.98),rgba(2,6,18,.98));
+  border:2px solid rgba(0,229,255,.28);border-radius:24px;
+  padding:clamp(20px,5vw,34px) clamp(22px,6vw,42px);
+  text-align:center;width:min(480px,96%);
+  box-shadow:0 0 80px rgba(0,150,220,.10),0 24px 64px rgba(0,0,0,.65);
+  animation:menuCardIn .4s cubic-bezier(.34,1.4,.64,1) both;
+}
+@keyframes menuCardIn{from{opacity:0;transform:scale(.88) translateY(18px);}to{opacity:1;transform:none;}}
+
+.menu-logo{text-align:center;margin-bottom:10px;}
+.menu-shield{font-size:clamp(44px,12vw,64px);display:block;line-height:1;
+  filter:drop-shadow(0 0 16px rgba(0,229,255,.5));
+  animation:shieldPulse 3s ease-in-out infinite;}
+@keyframes shieldPulse{0%,100%{filter:drop-shadow(0 0 10px rgba(0,229,255,.3));}50%{filter:drop-shadow(0 0 26px rgba(0,229,255,.65));}}
+.menu-title{font-family:'Boogaloo',cursive;font-size:clamp(22px,6vw,34px);color:var(--cyan);line-height:1.15;letter-spacing:.5px;}
+.menu-sub{color:rgba(255,255,255,.4);font-size:clamp(11px,2.8vw,13px);margin-top:4px;font-family:'Quicksand',sans-serif;}
+.menu-teacher{font-family:'Boogaloo',cursive;font-size:clamp(11px,2.8vw,13px);color:rgba(0,229,255,.45);margin-top:3px;}
+
+/* VanBerto no menu */
+.menu-vb{display:flex;align-items:center;justify-content:center;gap:12px;margin:14px 0 18px;}
+.menu-vb-robot{width:clamp(54px,13vw,70px);animation:vbFloat 3s ease-in-out infinite;flex-shrink:0;
+  filter:drop-shadow(0 4px 14px rgba(0,229,255,.45));}
+.menu-vb-balloon{
+  background:linear-gradient(145deg,rgba(3,12,36,.94),rgba(5,16,44,.92));
+  border:1.5px solid rgba(0,229,255,.38);border-radius:16px;
+  padding:9px 13px;font-family:'Boogaloo',cursive;color:var(--cyan);
+  font-size:clamp(11px,2.8vw,13px);max-width:min(210px,52vw);line-height:1.5;
+  text-align:left;position:relative;box-shadow:0 4px 18px rgba(0,0,0,.3);
+}
+.menu-vb-balloon::before{content:'';position:absolute;left:-10px;top:10px;
+  border-top:6px solid transparent;border-bottom:6px solid transparent;border-right:10px solid rgba(0,229,255,.38);}
+.menu-vb-balloon::after{content:'';position:absolute;left:-7px;top:12px;
+  border-top:5px solid transparent;border-bottom:5px solid transparent;border-right:8px solid rgba(3,12,36,.94);}
+
+/* Cards do menu */
+.menu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%;}
+.menu-card{
+  background:rgba(4,14,38,.92);
+  border:2px solid rgba(0,229,255,.14);border-radius:18px;
+  padding:16px 12px;cursor:pointer;text-align:center;
+  transition:all .22s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 6px 24px rgba(0,0,0,.4);
+  position:relative;overflow:hidden;
+  animation:cardIn .4s ease both;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+.menu-card:nth-child(1){animation-delay:.05s;}
+.menu-card:nth-child(2){animation-delay:.12s;}
+.menu-card:nth-child(3){animation-delay:.19s;}
+.menu-card:nth-child(4){animation-delay:.26s;}
+.menu-card::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(0,229,255,.05),transparent);pointer-events:none;}
+.menu-card:hover{transform:translateY(-3px) scale(1.02);border-color:rgba(0,229,255,.45);
+  box-shadow:0 10px 32px rgba(0,150,220,.18);}
+.menu-card:active{transform:scale(.97);}
+.mc-icon{font-size:clamp(32px,9vw,46px);display:block;margin-bottom:8px;line-height:1;}
+.mc-title{font-family:'Boogaloo',cursive;font-size:clamp(14px,3.8vw,18px);color:var(--cyan);line-height:1.2;margin-bottom:4px;}
+.mc-desc{font-size:clamp(9px,2.3vw,11px);color:rgba(255,255,255,.38);line-height:1.4;}
+.mc-tag{display:inline-block;font-family:'Boogaloo',cursive;font-size:clamp(9px,2vw,10px);
+  padding:2px 9px;border-radius:20px;margin-top:7px;
+  background:rgba(0,229,255,.10);color:rgba(0,229,255,.7);border:1px solid rgba(0,229,255,.22);}
+.mc-tudo{grid-column:1/-1;border-color:rgba(0,229,255,.22);}
+.mc-tudo .mc-title{font-size:clamp(15px,4vw,20px);}
+.mc-tudo .mc-icon{font-size:clamp(36px,10vw,50px);}
+
+/* ══════════════════════════════════════════
+   ECRÃ: JOGO (wrapper geral)
+══════════════════════════════════════════ */
+#gameScreen{display:none;position:relative;z-index:1;min-height:100vh;}
+
+/* Back button */
+#backBtn{position:fixed;top:14px;left:14px;z-index:200;
+  background:rgba(0,0,0,0.5);border:1.5px solid rgba(255,255,255,0.15);
+  color:rgba(255,255,255,0.7);border-radius:12px;padding:8px 14px;
+  cursor:pointer;font-family:'Baloo 2',cursive;font-size:clamp(12px,3vw,14px);
+  backdrop-filter:blur(10px);transition:all .2s;}
+#backBtn:hover{background:rgba(255,255,255,0.1);color:#fff;}
+
+/* ══════════════════════════════════════════
+   ESTILOS DO JOGO DE ARRASTAR
+══════════════════════════════════════════ */
+#dragApp{max-width:720px;margin:0 auto;padding:60px 12px 50px;}
+
+.drag-header{text-align:center;padding:10px 0 8px;}
+.drag-header h1{font-family:'Baloo 2',cursive;font-size:clamp(22px,6vw,36px);
+  background:linear-gradient(135deg,#FFD600,#ffae00,#ff6b35);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.1;}
+.drag-header p{color:rgba(255,255,255,0.4);font-size:clamp(11px,2.8vw,13px);margin-top:4px;}
+
+/* VanBerto drag */
+#vbArea{display:flex;align-items:flex-start;gap:12px;justify-content:center;margin:6px 0 14px;}
+#vbRobot{width:clamp(50px,12vw,68px);animation:vbFloat 3s ease-in-out infinite;flex-shrink:0;
+  filter:drop-shadow(0 4px 18px rgba(56,178,245,0.5));}
+@keyframes vbBlink{0%,92%,100%{transform:scaleY(0);}95%{transform:scaleY(1);}}
+@keyframes waveVB{0%{transform:rotate(0deg);}25%{transform:rotate(-20deg);}50%{transform:rotate(0deg);}75%{transform:rotate(-20deg);}100%{transform:rotate(0deg);}}
+@keyframes vbDance{0%{transform:translateY(0) rotate(0);}20%{transform:translateY(-14px) rotate(-10deg);}40%{transform:translateY(0) rotate(0);}60%{transform:translateY(-14px) rotate(10deg);}80%{transform:translateY(0) rotate(0);}100%{transform:translateY(0) rotate(0);}}
+@keyframes vbShake{0%,100%{transform:translateX(0);}20%{transform:translateX(-6px) rotate(-5deg);}40%{transform:translateX(6px) rotate(5deg);}60%{transform:translateX(-6px) rotate(-5deg);}80%{transform:translateX(6px) rotate(5deg);}}
+#vbBalloon{background:rgba(8,14,40,0.9);border:1.5px solid rgba(255,214,0,0.35);
+  border-radius:16px;padding:8px 14px;font-family:'Baloo 2',cursive;color:var(--accent);
+  font-size:clamp(11px,2.8vw,13px);text-align:left;position:relative;
+  max-width:min(280px,62vw);line-height:1.45;backdrop-filter:blur(12px);
+  box-shadow:0 4px 20px rgba(0,0,0,0.4);transition:all .3s;}
+#vbBalloon::before{content:'';position:absolute;left:-11px;top:6px;
+  border-top:7px solid transparent;border-bottom:7px solid transparent;
+  border-right:12px solid rgba(255,214,0,0.35);}
+#vbBalloon::after{content:'';position:absolute;left:-8px;top:8px;
+  border-top:5px solid transparent;border-bottom:5px solid transparent;
+  border-right:9px solid rgba(8,14,40,0.9);}
+
+/* Stats */
+#stats{display:flex;justify-content:center;gap:8px;margin:0 0 10px;flex-wrap:wrap;}
+.stat{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);
+  border-radius:14px;padding:6px 14px;text-align:center;}
+.stat-val{font-family:'Baloo 2',cursive;font-size:clamp(19px,5vw,26px);color:var(--accent);}
+.stat-val.bump{animation:statBump .3s ease;}
+@keyframes statBump{0%{transform:scale(1);}50%{transform:scale(1.35);}100%{transform:scale(1);}}
+.stat-lbl{font-size:9px;color:rgba(255,255,255,0.3);font-weight:700;text-transform:uppercase;letter-spacing:.8px;}
+
+/* Temporizador */
+#timerWrap{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;}
+#timerBar{flex:1;max-width:260px;height:7px;background:rgba(255,255,255,0.07);border-radius:6px;overflow:hidden;}
+#timerFill{height:100%;background:linear-gradient(90deg,var(--green),var(--blue));border-radius:6px;transition:width 1s linear,background .5s;}
+#timerFill.warning{background:linear-gradient(90deg,#ff9500,var(--red));}
+#timerLabel{font-family:'Baloo 2',cursive;font-size:13px;color:rgba(255,255,255,0.45);min-width:34px;text-align:right;}
+#timerLabel.urgent{color:var(--red);animation:urgentP .5s ease-in-out infinite alternate;}
+@keyframes urgentP{from{opacity:.7;}to{opacity:1;}}
+
+/* Progresso */
+#progress{height:5px;background:rgba(255,255,255,0.06);border-radius:4px;margin-bottom:12px;overflow:hidden;}
+#progressBar{height:100%;background:linear-gradient(90deg,var(--green),var(--blue),var(--purple));border-radius:4px;transition:width .6s cubic-bezier(.4,0,.2,1);}
+
+/* Tabs de temas */
+#themeSelect{display:flex;gap:8px;justify-content:center;margin:6px 0 12px;flex-wrap:wrap;}
+.theme-btn{font-family:'Baloo 2',cursive;font-size:clamp(10px,2.8vw,13px);padding:6px 13px;
+  border-radius:22px;border:2px solid rgba(255,255,255,0.09);
+  background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.45);
+  cursor:pointer;transition:all .2s;position:relative;}
+.theme-btn:hover{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.8);}
+.theme-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(255,214,0,0.09);box-shadow:0 0 12px rgba(255,214,0,0.16);}
+.theme-btn.done::after{content:'✓';position:absolute;top:-5px;right:-5px;background:var(--green);
+  color:#fff;border-radius:50%;width:16px;height:16px;font-size:9px;display:flex;align-items:center;justify-content:center;}
+
+/* Hint btn */
+#hintBtn{display:flex;align-items:center;justify-content:center;gap:6px;
+  background:rgba(255,255,255,0.04);border:1.5px solid rgba(168,85,247,0.3);
+  color:var(--purple);border-radius:20px;padding:5px 13px;cursor:pointer;
+  font-family:'Baloo 2',cursive;font-size:clamp(11px,2.8vw,13px);
+  transition:all .2s;margin:0 auto 12px;width:fit-content;}
+#hintBtn:hover{background:rgba(168,85,247,0.1);}
+#hintBtn:disabled{opacity:.3;cursor:default;}
+#hintBadge{background:var(--purple);color:#fff;border-radius:50%;width:17px;height:17px;
+  font-size:10px;display:inline-flex;align-items:center;justify-content:center;font-family:sans-serif;}
+
+/* Drag game */
+#dragGame{display:flex;flex-direction:column;gap:14px;}
+#colCards{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(105px,25vw,150px),1fr));gap:10px;}
+#colChips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+  background:rgba(255,255,255,0.03);border:1.5px dashed rgba(255,255,255,0.09);
+  border-radius:18px;padding:12px 10px;min-height:58px;}
+.drag-card{background:linear-gradient(160deg,#1a2b5e,#121e4a);
+  border:2px solid rgba(56,178,245,0.22);border-radius:18px;
+  padding:10px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:5px;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+  animation:cardIn .35s ease both;
+  box-shadow:0 6px 22px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.07);}
+.drag-card:hover{border-color:rgba(56,178,245,0.5);transform:translateY(-2px);}
+.drag-card.hint-glow{animation:hintGlow 1.2s ease-in-out 3;}
+@keyframes hintGlow{0%,100%{box-shadow:0 6px 22px rgba(0,0,0,0.5);}
+  50%{box-shadow:0 6px 22px rgba(0,0,0,0.5),0 0 0 3px rgba(168,85,247,0.5),0 0 18px rgba(168,85,247,0.35);}}
+.card-emoji{font-size:clamp(24px,7vw,36px);line-height:1;}
+.card-term{font-family:'Baloo 2',cursive;font-size:clamp(11px,2.8vw,14px);color:rgba(255,255,255,0.9);text-align:center;line-height:1.2;}
+.drop-zone{width:100%;min-height:26px;border:2px dashed rgba(255,255,255,0.16);
+  border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-family:'Baloo 2',cursive;font-size:clamp(9px,2vw,11px);
+  color:rgba(255,255,255,0.22);transition:all .2s;padding:3px 4px;text-align:center;margin-top:2px;}
+.drop-zone.drag-over{border-color:var(--accent);background:rgba(255,214,0,0.08);color:var(--accent);transform:scale(1.03);}
+.drop-zone.matched-green{border-style:solid;border-color:var(--green);background:rgba(34,212,94,0.10);color:var(--green);font-weight:700;}
+.drop-zone.matched-red{border-style:solid;border-color:var(--red);background:rgba(255,79,106,0.09);color:var(--red);}
+.def-chip{background:var(--card2);border:2px solid rgba(56,178,245,0.20);border-radius:28px;
+  padding:7px 13px;display:inline-flex;align-items:center;justify-content:center;
+  cursor:grab;font-family:'Baloo 2',cursive;font-size:clamp(11px,2.8vw,13px);
+  color:#fff;font-weight:700;transition:transform .15s,box-shadow .2s,border-color .2s,opacity .2s;
+  animation:chipIn .3s ease both;box-shadow:0 3px 10px rgba(0,0,0,0.3);
+  user-select:none;-webkit-user-select:none;touch-action:none;white-space:normal;max-width:200px;text-align:center;}
+@keyframes chipIn{from{opacity:0;transform:scale(0.85);}to{opacity:1;transform:scale(1);}}
+.def-chip:hover{transform:translateY(-2px) scale(1.04);box-shadow:0 6px 18px rgba(56,178,245,0.28);border-color:rgba(56,178,245,0.5);}
+.def-chip.dragging{opacity:0.25;transform:scale(0.95);cursor:grabbing;}
+#dragGhost{position:fixed;z-index:9999;pointer-events:none;background:var(--card2);border:2px solid var(--accent);
+  border-radius:12px;padding:9px 13px;font-family:'Baloo 2',cursive;font-size:13px;color:var(--accent);font-weight:700;
+  white-space:nowrap;box-shadow:0 8px 28px rgba(255,214,0,0.22);display:none;transform:translate(-50%,-50%);}
+
+@keyframes popMatch{0%{transform:scale(1);}40%{transform:scale(1.08);}100%{transform:scale(1);}}
+@keyframes shakeCard{0%,100%{transform:translateX(0);}25%{transform:translateX(-7px);}75%{transform:translateX(7px);}}
+.anim-match{animation:popMatch .4s ease!important;}
+.anim-shake{animation:shakeCard .35s ease!important;}
+
+/* Confetti */
+.confetti-piece{position:fixed;width:7px;height:7px;border-radius:2px;z-index:9998;
+  pointer-events:none;animation:confettiFall linear forwards;}
+@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0deg);opacity:1;}
+  80%{opacity:1;}100%{transform:translateY(110vh) rotate(720deg) scale(0.5);opacity:0;}}
+
+/* Result banner */
+#resultBanner{display:none;text-align:center;
+  background:rgba(34,212,94,0.06);border:2px solid rgba(34,212,94,0.25);
+  border-radius:18px;padding:16px;margin-top:14px;backdrop-filter:blur(10px);
+  animation:bannerIn .4s ease both;}
+@keyframes bannerIn{from{opacity:0;transform:scale(0.94);}to{opacity:1;transform:scale(1);}}
+#resultBanner h2{font-family:'Baloo 2',cursive;font-size:clamp(18px,5.5vw,28px);color:var(--green);}
+#resultBanner p{color:rgba(255,255,255,0.55);font-size:clamp(12px,3vw,14px);margin-top:5px;}
+
+/* Popup bónus/combo */
+.float-popup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+  z-index:9996;font-family:'Baloo 2',cursive;font-size:clamp(22px,6vw,34px);
+  pointer-events:none;display:none;text-align:center;animation:comboPop .75s ease forwards;}
+@keyframes comboPop{0%{opacity:0;transform:translate(-50%,-65%) scale(0.4);}
+  30%{opacity:1;transform:translate(-50%,-50%) scale(1.1);}
+  70%{opacity:1;transform:translate(-50%,-50%) scale(1);}
+  100%{opacity:0;transform:translate(-50%,-40%) scale(0.8);}}
+
+/* Botões */
+#btnArea{text-align:center;margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.btn-main{font-family:'Baloo 2',cursive;background:linear-gradient(135deg,#ff9500,#ff3d00);
+  border:none;color:#fff;font-size:clamp(13px,3.8vw,17px);padding:11px 30px;border-radius:50px;
+  cursor:pointer;box-shadow:0 6px 22px rgba(255,100,0,0.38);transition:transform .1s,box-shadow .2s;}
+.btn-main:hover{box-shadow:0 8px 26px rgba(255,100,0,0.5);}
+.btn-main:active{transform:scale(0.96);}
+.btn-sec{font-family:'Baloo 2',cursive;background:rgba(255,255,255,0.05);
+  border:1.5px solid rgba(255,255,255,0.11);color:rgba(255,255,255,0.55);
+  font-size:clamp(12px,3.2vw,14px);padding:9px 20px;border-radius:50px;
+  cursor:pointer;backdrop-filter:blur(6px);transition:all .15s;}
+.btn-sec:hover{background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.8);}
+.btn-quiz{font-family:'Baloo 2',cursive;background:linear-gradient(135deg,var(--blue),var(--purple));
+  border:none;color:#fff;font-size:clamp(13px,3.8vw,16px);padding:11px 26px;border-radius:50px;
+  cursor:pointer;box-shadow:0 6px 22px rgba(56,178,245,0.3);transition:transform .1s,box-shadow .2s;}
+.btn-quiz:hover{box-shadow:0 8px 26px rgba(56,178,245,0.45);}
+.btn-quiz:active{transform:scale(0.96);}
+
+/* ══════════════════════════════════════════
+   QUIZ
+══════════════════════════════════════════ */
+#quizApp{display:none;max-width:680px;margin:0 auto;padding:60px 14px 50px;}
+.quiz-mode-header{text-align:center;margin-bottom:20px;}
+.quiz-mode-header h2{font-family:'Baloo 2',cursive;font-size:clamp(20px,5.5vw,30px);
+  color:var(--accent);margin-bottom:4px;}
+.quiz-mode-header p{color:rgba(255,255,255,0.4);font-size:13px;}
+
+/* Seletor de modo quiz */
+#quizModeSelect{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:22px;}
+.qm-btn{font-family:'Baloo 2',cursive;font-size:clamp(12px,3vw,14px);padding:10px 18px;
+  border-radius:18px;border:2px solid rgba(255,255,255,0.09);
+  background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.45);
+  cursor:pointer;transition:all .2s;text-align:center;min-width:110px;}
+.qm-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(255,214,0,0.09);}
+
+#quizSection{display:none;}
+#quizSection h2{font-family:'Baloo 2',cursive;font-size:clamp(17px,4.5vw,24px);
+  color:var(--accent);text-align:center;margin-bottom:14px;}
+.q-card{background:linear-gradient(160deg,rgba(20,35,70,0.92),rgba(10,18,45,0.97));
+  border:1.5px solid rgba(255,255,255,0.09);border-radius:18px;padding:16px;
+  backdrop-filter:blur(10px);box-shadow:0 8px 30px rgba(0,0,0,0.5);animation:cardIn .35s ease both;}
+.q-badge{display:inline-block;font-size:11px;padding:3px 11px;border-radius:20px;
+  margin-bottom:10px;background:rgba(56,178,245,0.13);color:var(--blue);font-weight:700;}
+.q-text{font-family:'Baloo 2',cursive;font-size:clamp(14px,3.8vw,18px);
+  color:#fff;margin-bottom:14px;line-height:1.5;}
+.quiz-options{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.quiz-opt{background:rgba(255,255,255,0.05);border:2px solid rgba(255,255,255,0.11);
+  border-radius:12px;padding:11px 15px;cursor:pointer;text-align:left;
+  font-size:clamp(12px,3.2vw,14px);color:#ddd;font-family:'Quicksand',sans-serif;font-weight:600;
+  transition:all .15s;line-height:1.4;}
+.quiz-opt:hover:not(:disabled){border-color:rgba(56,178,245,0.5);transform:translateX(3px);background:rgba(56,178,245,0.07);}
+.quiz-opt.correct{background:rgba(34,212,94,0.14);border-color:var(--green);color:var(--green);}
+.quiz-opt.wrong{background:rgba(255,79,106,0.11);border-color:var(--red);color:var(--red);}
+.quiz-opt:disabled{cursor:default;transform:none;}
+.quiz-feedback{border-radius:12px;padding:11px 15px;margin-bottom:12px;font-size:13px;line-height:1.5;font-weight:600;}
+.quiz-feedback.correct{background:rgba(34,212,94,0.11);color:var(--green);border:1.5px solid var(--green);}
+.quiz-feedback.wrong{background:rgba(255,79,106,0.09);color:var(--red);border:1.5px solid var(--red);}
+.quiz-progress{height:5px;background:rgba(255,255,255,0.07);border-radius:3px;margin-bottom:11px;overflow:hidden;}
+.quiz-progress-fill{height:5px;background:linear-gradient(90deg,var(--accent),#ff9500);border-radius:3px;transition:width .3s;}
+.quiz-label{display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.38);margin-bottom:5px;}
+
+#quizResult{display:none;text-align:center;padding:20px;
+  background:rgba(255,214,0,0.05);border:2px solid rgba(255,214,0,0.18);
+  border-radius:18px;margin-top:14px;animation:bannerIn .4s ease both;}
+.score-big{font-family:'Baloo 2',cursive;font-size:clamp(44px,12vw,60px);color:var(--accent);
+  text-shadow:0 0 28px rgba(255,214,0,0.3);}
+.score-msg{font-size:15px;margin-top:8px;color:rgba(255,255,255,0.65);line-height:1.5;}
+.badges-wrap{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0;}
+.badge{font-size:12px;padding:5px 13px;border-radius:20px;font-weight:700;
+  background:rgba(255,255,255,0.04);border:1.5px solid rgba(255,255,255,0.11);color:rgba(255,255,255,0.28);}
+.badge.earned{background:rgba(255,214,0,0.11);border-color:var(--accent);color:var(--accent);
+  box-shadow:0 0 10px rgba(255,214,0,0.18);animation:badgeEarn .5s ease both;}
+@keyframes badgeEarn{from{transform:scale(0.7);opacity:0;}to{transform:scale(1);opacity:1;}}
+.cat-scores{margin:14px 0;display:flex;flex-direction:column;gap:8px;}
+.cat-row{display:flex;align-items:center;gap:10px;font-size:12px;color:rgba(255,255,255,0.55);}
+.cat-row-label{width:130px;text-align:right;font-weight:700;}
+.cat-bar-wrap{flex:1;height:7px;background:rgba(255,255,255,0.07);border-radius:5px;overflow:hidden;}
+.cat-bar-fill{height:100%;border-radius:5px;transition:width 1s cubic-bezier(.4,0,.2,1);}
+.cat-pct{width:30px;text-align:left;font-family:'Baloo 2',cursive;font-size:13px;color:var(--accent);}
+
+/* Hint modal */
+#hintModal{display:none;position:fixed;inset:0;z-index:10000;
+  background:rgba(0,0,0,0.72);backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;}
+#hintModal.open{display:flex;}
+#hintBox{background:linear-gradient(160deg,#1a2b5e,#0e1b3d);
+  border:2px solid rgba(168,85,247,0.4);border-radius:22px;
+  padding:22px;max-width:330px;width:90%;text-align:center;
+  box-shadow:0 12px 50px rgba(0,0,0,0.6);animation:bannerIn .3s ease;}
+#hintBox h3{font-family:'Baloo 2',cursive;color:var(--purple);font-size:21px;margin-bottom:8px;}
+#hintText{color:rgba(255,255,255,0.75);font-size:13px;line-height:1.6;margin-bottom:14px;}
+#hintTermLabel{font-family:'Baloo 2',cursive;font-size:26px;color:var(--accent);display:block;margin-bottom:8px;}
+
+.credit-line{text-align:center;color:rgba(255,255,255,0.15);font-size:11px;
+  margin-top:22px;font-family:'Baloo 2',cursive;letter-spacing:.5px;}
+
+/* ── SCREEN FADE ── */
+#gameScreen.fade-in{animation:screenFadeIn .35s ease both;}
+@keyframes screenFadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     MENU PRINCIPAL
+══════════════════════════════════════════ -->
+<div id="menuScreen">
+  <div class="menu-card-wrap">
+    <div class="menu-logo">
+      <span class="menu-shield">🔒</span>
+      <div class="menu-title">Segurança Digital</div>
+      <div class="menu-sub">Escolhe um tema para aprender!</div>
+      <div class="menu-teacher">Professora: Vanda Várzea</div>
+    </div>
+
+    <div class="menu-vb">
+      <div class="menu-vb-robot">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="vbgM" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0f7ff"/><stop offset="100%" stop-color="#b3e8fc"/></linearGradient>
+            <linearGradient id="vvgM" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#00b8d9"/></linearGradient>
+          </defs>
+          <circle cx="40" cy="40" r="34" fill="rgba(0,229,255,.10)"/>
+          <rect x="18" y="30" width="44" height="32" rx="14" fill="url(#vbgM)"/>
+          <circle cx="40" cy="46" r="7" fill="#78909c"/>
+          <rect x="22" y="10" width="36" height="26" rx="13" fill="url(#vbgM)"/>
+          <rect x="26" y="15" width="28" height="16" rx="8" fill="url(#vvgM)"/>
+          <rect x="26" y="15" width="28" height="16" rx="8" fill="#e0f7ff" opacity="0.9" style="transform-origin:40px 23px;animation:vbBlink 5s ease-in-out infinite;"/>
+          <circle cx="33" cy="23" r="2.5" fill="#0f172a"/>
+          <circle cx="47" cy="23" r="2.5" fill="#0f172a"/>
+          <line x1="40" y1="10" x2="40" y2="4" stroke="#00e5ff" stroke-width="2"/>
+          <circle cx="40" cy="3" r="2.5" fill="#00e5ff"/>
+          <rect x="12" y="34" width="6" height="20" rx="3" fill="#cfd8dc"/>
+          <rect x="62" y="34" width="6" height="20" rx="3" fill="#cfd8dc" style="transform-origin:65px 44px;animation:waveVB 1.5s ease-in-out infinite;"/>
+          <rect x="22" y="58" width="12" height="8" rx="3" fill="#1f2937"/>
+          <rect x="46" y="58" width="12" height="8" rx="3" fill="#1f2937"/>
+        </svg>
+      </div>
+      <div class="menu-vb-balloon" id="menuBalloon">Olá! Sou o VanBerto! 🤖<br>Escolhe um tema e aprende sobre segurança digital!</div>
+    </div>
+
+    <div class="menu-grid">
+      <div class="menu-card" onclick="launchDrag('cibercrime')">
+        <span class="mc-icon">🎣</span>
+        <div class="mc-title">Cibercrime</div>
+        <div class="mc-desc">Phishing, Vishing, Smishing e Spam</div>
+        <span class="mc-tag">Arrastar ✦ Quiz</span>
+      </div>
+      <div class="menu-card" onclick="launchDrag('malware')">
+        <span class="mc-icon">🦠</span>
+        <div class="mc-title">Malware</div>
+        <div class="mc-desc">Vírus, Ransomware, Trojan e Keylogger</div>
+        <span class="mc-tag">Arrastar ✦ Quiz</span>
+      </div>
+      <div class="menu-card" onclick="launchDrag('perigos')">
+        <span class="mc-icon">⚠️</span>
+        <div class="mc-title">Perigos Digitais</div>
+        <div class="mc-desc">Grooming, Ciberbullying, Fake News</div>
+        <span class="mc-tag">Arrastar ✦ Quiz</span>
+      </div>
+      <div class="menu-card" onclick="launchQuizAll()">
+        <span class="mc-icon">🏆</span>
+        <div class="mc-title">Quiz</div>
+        <div class="mc-desc">Todos os temas. Serás um especialista?</div>
+        <span class="mc-tag">⚡ Quiz completo</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ECRÃ DO JOGO
+══════════════════════════════════════════ -->
+<div id="gameScreen">
+  <button id="backBtn" onclick="goMenu()">← Menu</button>
+
+  <!-- JOGO DE ARRASTAR -->
+  <div id="dragApp">
+    <div class="drag-header">
+      <h1 id="dragTitle">🔒 Segurança Digital</h1>
+      <p>Arrasta cada definição para o conceito correto!</p>
+    </div>
+
+    <div id="vbArea">
+      <div id="vbRobot">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="vbgD" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e0f7ff"/><stop offset="100%" stop-color="#b3e8fc"/></linearGradient>
+            <linearGradient id="vvgD" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00e5ff"/><stop offset="100%" stop-color="#00b8d9"/></linearGradient>
+          </defs>
+          <circle cx="40" cy="40" r="34" fill="rgba(0,229,255,.10)"/>
+          <rect x="18" y="30" width="44" height="32" rx="14" fill="url(#vbgD)"/>
+          <circle cx="40" cy="46" r="7" fill="#78909c"/>
+          <rect x="22" y="10" width="36" height="26" rx="13" fill="url(#vbgD)"/>
+          <rect x="26" y="15" width="28" height="16" rx="8" fill="url(#vvgD)"/>
+          <rect x="26" y="15" width="28" height="16" rx="8" fill="#e0f7ff" opacity="0.9" style="transform-origin:40px 23px;animation:vbBlink 5s ease-in-out infinite;"/>
+          <circle cx="33" cy="23" r="2.5" fill="#0f172a"/>
+          <circle cx="47" cy="23" r="2.5" fill="#0f172a"/>
+          <line x1="40" y1="10" x2="40" y2="4" stroke="#00e5ff" stroke-width="2"/>
+          <circle cx="40" cy="3" r="2.5" fill="#00e5ff"/>
+          <rect x="12" y="34" width="6" height="20" rx="3" fill="#cfd8dc"/>
+          <rect x="62" y="34" width="6" height="20" rx="3" fill="#cfd8dc" style="transform-origin:65px 44px;animation:waveVB 1.5s ease-in-out infinite;"/>
+          <rect x="22" y="58" width="12" height="8" rx="3" fill="#1f2937"/>
+          <rect x="46" y="58" width="12" height="8" rx="3" fill="#1f2937"/>
+        </svg>
+      </div>
+      <div id="vbBalloon">Olá! Arrasta as definições! 🤖</div>
+    </div>
+
+    <div id="themeSelect">
+      <button class="theme-btn active" data-theme="cibercrime" onclick="setTheme('cibercrime')">🎣 Cibercrime</button>
+      <button class="theme-btn" data-theme="malware" onclick="setTheme('malware')">🦠 Malware</button>
+      <button class="theme-btn" data-theme="perigos" onclick="setTheme('perigos')">⚠️ Perigos Digitais</button>
+    </div>
+
+    <div id="stats">
+      <div class="stat"><div class="stat-val" id="statScore">0</div><div class="stat-lbl">Pontos</div></div>
+      <div class="stat"><div class="stat-val" id="statRight">0</div><div class="stat-lbl">✅ Certas</div></div>
+      <div class="stat"><div class="stat-val" id="statWrong">0</div><div class="stat-lbl">❌ Erros</div></div>
+      <div class="stat"><div class="stat-val" id="statStreak">0</div><div class="stat-lbl">🔥 Série</div></div>
+    </div>
+
+    <div id="timerWrap">
+      <div id="timerBar"><div id="timerFill" style="width:100%"></div></div>
+      <div id="timerLabel">60s</div>
+    </div>
+    <div id="progress"><div id="progressBar" style="width:0%"></div></div>
+
+    <div id="hintBtn" onclick="showHint()">💡 Dica <span id="hintBadge">3</span></div>
+
+    <div id="dragGame">
+      <div id="colCards"></div>
+      <div id="colChips"></div>
+    </div>
+
+    <div id="resultBanner">
+      <h2 id="resultTitle">🎉 Tema completo!</h2>
+      <p id="resultText"></p>
+    </div>
+
+    <div id="btnArea">
+      <button class="btn-main" id="btnNext" onclick="advanceTheme()" style="display:none">Próximo Tema →</button>
+      <button class="btn-quiz" id="btnStartQuiz" onclick="startDragQuiz()" style="display:none">🧠 Quiz Final!</button>
+      <button class="btn-sec" onclick="restartDrag()">🔄 Recomeçar</button>
+    </div>
+
+    <!-- Quiz após arrastar -->
+    <div id="quizSection" style="margin-top:20px;">
+      <h2>🧠 Quiz — Segurança Digital</h2>
+      <div class="q-card">
+        <div class="quiz-label"><span id="qLabel">Pergunta 1</span><span id="qScoreLive">0 certas</span></div>
+        <div class="quiz-progress"><div class="quiz-progress-fill" id="qProgress"></div></div>
+        <div class="q-badge" id="qBadge"></div>
+        <div class="q-text" id="qText"></div>
+        <div class="quiz-options" id="qOptions"></div>
+        <div class="quiz-feedback" id="qFeedback" style="display:none"></div>
+        <button class="btn-main" id="btnQNext" style="display:none" onclick="nextQQuestion()">Próxima →</button>
+      </div>
+    </div>
+
+    <div id="quizResult" style="margin-top:14px;">
+      <div class="score-big" id="qScoreBig"></div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.45);" id="qScoreSub"></div>
+      <div class="score-msg" id="qScoreMsg"></div>
+      <div class="cat-scores" id="catScores"></div>
+      <div class="badges-wrap" id="qBadges"></div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;">
+        <button class="btn-quiz" onclick="restartQuizInDrag()">🔄 Repetir Quiz</button>
+        <button class="btn-sec" onclick="restartDragAll()">🔁 Tudo de Novo</button>
+      </div>
+    </div>
+
+    <p class="credit-line">Professora: Vanda Várzea</p>
+  </div>
+
+  <!-- QUIZ STANDALONE (modo "Tudo") -->
+  <div id="quizApp">
+    <div class="quiz-mode-header">
+      <h2>🏆 Quiz — Segurança Digital</h2>
+      <p>Testa os teus conhecimentos sobre todos os temas!</p>
+    </div>
+    <div id="quizModeSelect">
+      <button class="qm-btn active" data-mode="all" onclick="setQuizMode('all')">🌐 Tudo</button>
+      <button class="qm-btn" data-mode="cibercrime" onclick="setQuizMode('cibercrime')">🎣 Cibercrime</button>
+      <button class="qm-btn" data-mode="malware" onclick="setQuizMode('malware')">🦠 Malware</button>
+      <button class="qm-btn" data-mode="perigos" onclick="setQuizMode('perigos')">⚠️ Perigos</button>
+    </div>
+    <button class="btn-quiz" style="display:block;margin:0 auto 20px;" id="btnStartSA" onclick="startStandaloneQuiz()">▶ Começar Quiz</button>
+
+    <div id="saQuizSection" style="display:none;">
+      <div class="q-card">
+        <div class="quiz-label"><span id="saQLabel">Pergunta 1</span><span id="saQScore">0 certas</span></div>
+        <div class="quiz-progress"><div class="quiz-progress-fill" id="saQProgress"></div></div>
+        <div class="q-badge" id="saQBadge"></div>
+        <div class="q-text" id="saQText"></div>
+        <div class="quiz-options" id="saQOptions"></div>
+        <div class="quiz-feedback" id="saQFeedback" style="display:none"></div>
+        <button class="btn-main" id="saQNext" style="display:none" onclick="saNextQ()">Próxima →</button>
+      </div>
+    </div>
+
+    <div id="saQuizResult" style="display:none;text-align:center;padding:20px;
+      background:rgba(255,214,0,0.05);border:2px solid rgba(255,214,0,0.18);
+      border-radius:18px;margin-top:14px;animation:bannerIn .4s ease both;">
+      <div class="score-big" id="saScoreBig"></div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.45);" id="saScoreSub"></div>
+      <div class="score-msg" id="saScoreMsg"></div>
+      <div class="cat-scores" id="saCatScores"></div>
+      <div class="badges-wrap" id="saBadges"></div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap;">
+        <button class="btn-quiz" onclick="startStandaloneQuiz()">🔄 Repetir</button>
+        <button class="btn-sec" onclick="goMenu()">🏠 Menu</button>
+      </div>
+    </div>
+
+    <p class="credit-line">Professora: Vanda Várzea</p>
+  </div>
+</div>
+
+<div id="dragGhost"></div>
+<div class="float-popup" id="comboPopup"></div>
+<div class="float-popup" id="bonusPopup" style="color:var(--accent);"></div>
+
+<!-- Hint modal -->
+<div id="hintModal">
+  <div id="hintBox">
+    <h3>💡 Dica do VanBerto</h3>
+    <span id="hintTermLabel"></span>
+    <div id="hintText"></div>
+    <button class="btn-sec" onclick="closeHint()" style="margin-top:4px;">Fechar</button>
+  </div>
+</div>
+
+<script>
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+function getACtx(){if(!audioCtx) audioCtx=new AudioCtx();return audioCtx;}
+function playTone(freq,dur,type='sine',gain=0.15){
+  try{const ctx=getACtx();const o=ctx.createOscillator();const g=ctx.createGain();
+    o.connect(g);g.connect(ctx.destination);o.type=type;
+    o.frequency.setValueAtTime(freq,ctx.currentTime);
+    g.gain.setValueAtTime(gain,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+dur);
+    o.start();o.stop(ctx.currentTime+dur);}catch(e){}}
+function playOK(){playTone(523,.1);setTimeout(()=>playTone(659,.1),100);setTimeout(()=>playTone(784,.18),200);}
+function playErr(){playTone(200,.15,'sawtooth',.1);}
+function playWin(){[523,587,659,698,784,880].forEach((f,i)=>setTimeout(()=>playTone(f,.12,'triangle',.13),i*80));}
+function playBonus(){playTone(880,.07);setTimeout(()=>playTone(1047,.13),85);}
+
+// ══ DADOS ════════════════════════════════════════════════
+const THEMES = {
+  cibercrime:{
+    label:'Cibercrime',icon:'🎣',
+    pairs:[
+      {term:'Phishing',emoji:'🎣',def:'E-mails ou mensagens falsas que imitam empresas para roubar dados.',hint:'"Pesca" vítimas com iscas digitais enviadas por e-mail.'},
+      {term:'Vishing', emoji:'📞',def:'Chamadas de voz falsas para enganar e roubar informações.',hint:'"V" de Voice (voz). O atacante liga ao telemóvel.'},
+      {term:'Smishing',emoji:'📱',def:'SMS falsas com links perigosos para roubar dados.',hint:'Combina "SMS" com "phishing". Chega por mensagem de texto.'},
+      {term:'Spam',    emoji:'📧',def:'Mensagens não solicitadas enviadas em massa, muitas vezes fraudulentas.',hint:'Mensagens que não pediste — chegam às centenas para muita gente.'},
+    ]
+  },
+  malware:{
+    label:'Malware',icon:'🦠',
+    pairs:[
+      {term:'Vírus',      emoji:'🦠',def:'Programa que se copia e espalha infetando outros ficheiros.',hint:'Como vírus biológico: propaga-se de ficheiro para ficheiro.'},
+      {term:'Ransomware', emoji:'🔒',def:'Bloqueia os teus ficheiros e pede dinheiro para os libertar.',hint:'"Ransom" = resgate. Sequestra dados e exige pagamento.'},
+      {term:'Trojan',     emoji:'🐴',def:'Finge ser seguro mas permite acesso remoto ao computador.',hint:'Como o Cavalo de Troia: parece inofensivo mas esconde uma ameaça.'},
+      {term:'Keylogger',  emoji:'⌨️',def:'Regista tudo o que o utilizador escreve para roubar senhas.',hint:'"Key" = tecla. Grava cada tecla pressionada, incluindo passwords!'},
+    ]
+  },
+  perigos:{
+    label:'Perigos Digitais',icon:'⚠️',
+    pairs:[
+      {term:'Grooming',      emoji:'🕵️',def:'Adulto que finge ser amigo online para ganhar confiança de uma criança.',hint:'Envolve um adulto a aproximar-se de uma criança com segredos.'},
+      {term:'Ciberbullying', emoji:'😡',def:'Usar a Internet para gozar, insultar ou ameaçar outra pessoa.',hint:'É o bullying tradicional — mas acontece online, nas redes sociais.'},
+      {term:'Fake News',     emoji:'📰',def:'Notícias falsas que parecem verdadeiras para enganar ou assustar.',hint:'"Fake" = falso. Notícias fabricadas que circulam como se fossem reais.'},
+      {term:'Challenge',     emoji:'🎥',def:'Incentivo a fazer ações arriscadas para gravar e partilhar.',hint:'Desafios virais que pedem ações perigosas para partilhar em vídeo.'},
+    ]
+  }
+};
+
+// Banco de perguntas completo baseado nos cartazes
+const QUIZ_BANK = {
+  cibercrime:[
+    {q:'Recebes um SMS suspeito da tua operadora com um link. O que é?',opts:['Smishing','Vishing','Phishing','Spam'],ans:0,exp:'Smishing = SMS falsas com links perigosos.'},
+    {q:'Alguém liga fingindo ser do banco e pede a tua senha. Como se chama?',opts:['Phishing','Vishing','Smishing','Trojan'],ans:1,exp:'Vishing = chamadas de voz falsas para roubar informações.'},
+    {q:'Recebes um e-mail do "banco" a pedir para confirmares os dados. Que ataque é?',opts:['Smishing','Ransomware','Phishing','Vishing'],ans:2,exp:'Phishing = e-mails falsos que imitam empresas para roubar dados.'},
+    {q:'Qual a melhor forma de te protegeres do Phishing?',opts:['Clicar nos links para ver','Partilhar a senha com amigos','Verificar o remetente e não clicar em links suspeitos','Responder ao e-mail'],ans:2,exp:'Verificar o remetente e não clicar em links suspeitos é a melhor proteção.'},
+    {q:'O que deves fazer quando recebes uma mensagem que parece urgente ou assustadora?',opts:['Seguir as instruções imediatamente','Pedir dinheiro de volta','Parar, pensar e confirmar com um adulto','Partilhar com amigos'],ans:2,exp:'Se parece urgente ou bom demais para ser verdade... pode ser cibercrime. Para, pensa e confirma!'},
+    {q:'Um e-mail diz "A tua conta vai ser bloqueada! Clica aqui." O que é provável que seja?',opts:['Uma notificação normal','Phishing','Uma promoção real','Spam útil'],ans:1,exp:'Mensagens urgentes a pedir que cliques num link são tipicamente Phishing.'},
+    {q:'"Sou da escola. Estamos a atualizar os registos. Diz-me o teu nome e morada." Por telefone, que ataque é?',opts:['Phishing','Smishing','Vishing','Spam'],ans:2,exp:'Chamadas falsas a pedir dados pessoais são Vishing.'},
+    {q:'Spam é diferente de Phishing porque:',opts:['Spam é sempre perigoso','Spam são mensagens em massa nem sempre fraudulentas; Phishing tenta roubar dados','São a mesma coisa','Phishing chega só por SMS'],ans:1,exp:'Spam = mensagens em massa não solicitadas. Phishing = tentativa específica de roubar dados.'},
+  ],
+  malware:[
+    {q:'O WannaCry bloqueou ficheiros e pediu dinheiro. Que tipo de malware é?',opts:['Spyware','Adware','Ransomware','Vírus visual'],ans:2,exp:'WannaCry é Ransomware — bloqueia ficheiros e pede resgate.'},
+    {q:'Um programa regista tudo o que escreves. Como se chama?',opts:['Vírus de boot','Keylogger','Joke Program','Adware'],ans:1,exp:'O Keylogger grava tudo o que escreves, incluindo senhas.'},
+    {q:'Todo o malware é vírus. Esta afirmação é:',opts:['Verdadeira','Falsa — todo vírus é malware, mas nem todo malware é vírus'],ans:1,exp:'Malware é o termo geral. O vírus é apenas um tipo de malware.'},
+    {q:'Um programa finge ser um jogo mas dá controlo remoto ao atacante. É um:',opts:['Ransomware','Adware','Worm','Trojan'],ans:3,exp:'O Trojan finge ser legítimo para dar acesso ao computador.'},
+    {q:'Qual destes malware se espalha pela rede sozinho, explorando falhas de segurança?',opts:['Ransomware','Keylogger','Worm (Conficker)','Joke Program'],ans:2,exp:'O Worm espalha-se automaticamente pela rede, explorando falhas de segurança.'},
+    {q:'O vírus CIH (Chernobyl) era classificado como malware de que tipo?',opts:['Irritar (incómodo)','Explorar (roubar dados)','Destruir (danificar ficheiros)','Adware'],ans:2,exp:'O CIH era destrutivo — apagava ficheiros e podia danificar a BIOS.'},
+    {q:'Um programa exibe mensagens repetitivas no ecrã para incomodar o utilizador. De que categoria é?',opts:['Explorar','Irritar','Destruir','Ransomware'],ans:1,exp:'Malware que causa incómodo sem grandes danos pertence à categoria "Irritar".'},
+    {q:'O Adware Fireball é um exemplo de malware que:',opts:['Bloqueia ficheiros por dinheiro','Mostra anúncios e recolhe dados para publicidade','Regista teclas pressionadas','Apaga a BIOS'],ans:1,exp:'O Adware Fireball mostra anúncios e recolhe dados para publicidade.'},
+  ],
+  perigos:[
+    {q:'Um adulto online diz "Não contes a ninguém, é o nosso segredo." Que perigo é?',opts:['Ciberbullying','Grooming','Fake News','Challenge'],ans:1,exp:'Grooming = adulto que tenta ganhar confiança de uma criança com segredos.'},
+    {q:'Alguém publica "És ridículo, ninguém gosta de ti!" online. Que perigo é?',opts:['Grooming','Fake News','Ciberbullying','Partilha insegura'],ans:2,exp:'Ciberbullying = usar a internet para gozar ou ameaçar.'},
+    {q:'"A escola fecha amanhã por vírus perigoso!" — mas é falso. Que é?',opts:['Grooming','Ciberbullying','Fake News','Smishing'],ans:2,exp:'Fake News = notícias falsas criadas para enganar ou assustar.'},
+    {q:'O que deves fazer se encontrares um perigo digital?',opts:['Guardar segredo','Resolver sozinho','Falar com um adulto de confiança','Ignorar e continuar'],ans:2,exp:'Falar com um adulto de confiança é sempre a melhor proteção!'},
+    {q:'"Tenta ficar sem respirar durante 2 minutos e grava!" Que perigo online é este?',opts:['Fake News','Grooming','Ciberbullying','Desafio perigoso (Challenge)'],ans:3,exp:'Challenges perigosos incentivam ações arriscadas para gravar e partilhar.'},
+    {q:'Alguém diz "Mostra-me uma foto tua... prometo que ninguém vai ver." Que perigo é?',opts:['Fake News','Partilha insegura de dados','Ciberbullying','Grooming'],ans:1,exp:'Partilhar fotos ou informações pessoais pode ser usado contra ti.'},
+    {q:'Um adulto online pede para encontrar-te pessoalmente. Que deves fazer?',opts:['Aceitar se ele for simpático','Ir mas contar a um amigo','Nunca ir e contar imediatamente a um adulto de confiança','Ignorar e não contar a ninguém'],ans:2,exp:'Nunca te encontres com alguém que só conheces online. Conta a um adulto!'},
+    {q:'"Se não partilhares esta mensagem, vais ter azar!" Que tipo de conteúdo é?',opts:['Grooming','Smishing','Fake News','Ciberbullying'],ans:2,exp:'Esta é uma Fake News — mensagem falsa criada para assustar e fazer partilhar.'},
+  ]
+};
+
+// ══ ESTADO ════════════════════════════════════════════════
+const themeOrder=['cibercrime','malware','perigos'];
+let curThemeIdx=0,curPairs=[],matchedCount=0;
+let score=0,right=0,wrong=0,streak=0,maxStreak=0;
+let draggingChip=null,touchDragging=null,ghost;
+let themeCompleted={cibercrime:false,malware:false,perigos:false};
+let hintsLeft=3,timerInterval=null,timeLeft=60,timerMax=60;
+let quizQs=[],qCur=0,qScore=0,qCatScores={};
+let currentMode='drag'; // 'drag' ou 'quizAll'
+let saMode='all',saQs=[],saQCur=0,saQScore=0,saCatScores={};
+
+// ══ MENU ════════════════════════════════════════════════
+const menuBalloons=[
+  'Olá! Escolhe um tema e aprende! 🔒',
+  'Phishing, Malware, Grooming... Sabes o que são? 🧠',
+  'Clica num tema e começa a jogar! 🎮',
+  'Aprende a proteger-te online! 🛡️',
+];
+function initMenu(){
+  let i=0;
+  setInterval(()=>{
+    i=(i+1)%menuBalloons.length;
+    document.getElementById('menuBalloon').textContent=menuBalloons[i];
+  },5000);
+}
+
+function launchDrag(theme){
+  currentMode='drag';
+  document.getElementById('menuScreen').style.display='none';
+  const gs=document.getElementById('gameScreen');
+  gs.style.display='block';
+  gs.classList.remove('fade-in');void gs.offsetWidth;gs.classList.add('fade-in');
+  document.getElementById('dragApp').style.display='block';
+  document.getElementById('quizApp').style.display='none';
+  // Reset
+  score=0;right=0;wrong=0;streak=0;maxStreak=0;
+  themeCompleted={cibercrime:false,malware:false,perigos:false};
+  curThemeIdx=themeOrder.indexOf(theme);
+  document.querySelectorAll('.theme-btn').forEach((b,i)=>{
+    b.classList.toggle('active',i===curThemeIdx);b.classList.remove('done');});
+  document.getElementById('quizSection').style.display='none';
+  document.getElementById('quizResult').style.display='none';
+  document.getElementById('btnArea').style.display='flex';
+  startDragTheme();
+}
+
+function launchQuizAll(){
+  currentMode='quizAll';
+  document.getElementById('menuScreen').style.display='none';
+  document.getElementById('gameScreen').style.display='block';
+  document.getElementById('dragApp').style.display='none';
+  document.getElementById('quizApp').style.display='block';
+  document.getElementById('saQuizSection').style.display='none';
+  document.getElementById('saQuizResult').style.display='none';
+  document.getElementById('btnStartSA').style.display='block';
+  saMode='all';
+  document.querySelectorAll('.qm-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===saMode));
+}
+
+function goMenu(){
+  stopTimer();
+  document.getElementById('menuScreen').style.display='flex';
+  document.getElementById('gameScreen').style.display='none';
+}
+function setQuizMode(m){
+  saMode=m;
+  document.querySelectorAll('.qm-btn').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));
+}
+
+// ══ DRAG LÓGICA ════════════════════════════════════════
+function setTheme(name){
+  curThemeIdx=themeOrder.indexOf(name);
+  document.querySelectorAll('.theme-btn').forEach(b=>b.classList.toggle('active',b.dataset.theme===name));
+  startDragTheme();
+}
+function startDragTheme(){
+  const name=themeOrder[curThemeIdx];
+  curPairs=shuffle([...THEMES[name].pairs]);
+  matchedCount=0;hintsLeft=3;
+  document.getElementById('hintBadge').textContent=3;
+  document.getElementById('hintBtn').removeAttribute('disabled');
+  document.getElementById('resultBanner').style.display='none';
+  document.getElementById('btnNext').style.display='none';
+  document.getElementById('btnStartQuiz').style.display='none';
+  updateDragStats();updateProgress();renderDrag();startTimer();
+  vbSay(`${THEMES[name].icon} ${THEMES[name].label}! Arrasta as definições! 💪`);
+  // Título
+  const icons={cibercrime:'🎣',malware:'🦠',perigos:'⚠️'};
+  document.getElementById('dragTitle').textContent=`${icons[name]} ${THEMES[name].label}`;
+}
+function advanceTheme(){
+  curThemeIdx=(curThemeIdx+1)%themeOrder.length;
+  document.querySelectorAll('.theme-btn').forEach((b,i)=>b.classList.toggle('active',i===curThemeIdx));
+  startDragTheme();
+}
+function restartDrag(){
+  score=0;right=0;wrong=0;streak=0;
+  themeCompleted={cibercrime:false,malware:false,perigos:false};
+  curThemeIdx=0;
+  document.querySelectorAll('.theme-btn').forEach((b,i)=>{b.classList.toggle('active',i===0);b.classList.remove('done');});
+  document.getElementById('quizSection').style.display='none';
+  document.getElementById('quizResult').style.display='none';
+  document.getElementById('btnArea').style.display='flex';
+  startDragTheme();
+}
+function restartDragAll(){
+  document.getElementById('quizResult').style.display='none';
+  document.getElementById('btnArea').style.display='flex';
+  restartDrag();
+}
+
+// ══ RENDER DRAG ════════════════════════════════════════
+function renderDrag(){
+  const cc=document.getElementById('colCards');
+  const ch=document.getElementById('colChips');
+  cc.innerHTML='';ch.innerHTML='';
+  const sd=shuffle(curPairs.map((_,i)=>i));
+  curPairs.forEach((p,i)=>{
+    const c=document.createElement('div');
+    c.className='drag-card';c.dataset.slotIdx=i;c.style.animationDelay=(i*.07)+'s';
+    c.innerHTML=`<div class="card-emoji">${p.emoji}</div><div class="card-term">${p.term}</div>
+      <div class="drop-zone" data-slot-idx="${i}">Largar aqui…</div>`;
+    initDropZone(c.querySelector('.drop-zone'),i);cc.appendChild(c);});
+  sd.forEach((ri,pos)=>{
+    const p=curPairs[ri];const chip=document.createElement('div');
+    chip.className='def-chip';chip.dataset.roundIdx=ri;chip.style.animationDelay=(pos*.07)+'s';
+    chip.textContent=p.def;
+    initDrag(chip,ri);initTouchDrag(chip,ri,p.def.substring(0,30)+'…');ch.appendChild(chip);});
+}
+
+function initDrag(el,ri){
+  el.draggable=true;
+  el.addEventListener('dragstart',e=>{draggingChip={ri,el};el.classList.add('dragging');e.dataTransfer.setData('text/plain',String(ri));});
+  el.addEventListener('dragend',()=>{el.classList.remove('dragging');draggingChip=null;});}
+function initDropZone(dz,si){
+  dz.addEventListener('dragover',e=>{e.preventDefault();if(!dz.classList.contains('matched-green'))dz.classList.add('drag-over');});
+  dz.addEventListener('dragleave',()=>dz.classList.remove('drag-over'));
+  dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag-over');handleDrop(si,parseInt(e.dataTransfer.getData('text/plain')));});}
+function initTouchDrag(el,ri,label){
+  el.addEventListener('touchstart',e=>{if(el.style.pointerEvents==='none')return;e.preventDefault();
+    touchDragging={ri,el};ghost.textContent=label;ghost.style.display='block';
+    const t=e.touches[0];ghost.style.left=t.clientX+'px';ghost.style.top=t.clientY+'px';el.classList.add('dragging');},{passive:false});
+  el.addEventListener('touchmove',e=>{if(!touchDragging)return;e.preventDefault();
+    const t=e.touches[0];ghost.style.left=t.clientX+'px';ghost.style.top=t.clientY+'px';
+    document.querySelectorAll('.drop-zone').forEach(d=>d.classList.remove('drag-over'));
+    const el2=document.elementFromPoint(t.clientX,t.clientY);
+    const dz=el2?.closest('.drop-zone');
+    if(dz&&!dz.classList.contains('matched-green'))dz.classList.add('drag-over');},{passive:false});
+  el.addEventListener('touchend',e=>{if(!touchDragging)return;e.preventDefault();
+    const t=e.changedTouches[0];const el2=document.elementFromPoint(t.clientX,t.clientY);
+    const dz=el2?.closest('.drop-zone');
+    document.querySelectorAll('.drop-zone').forEach(d=>d.classList.remove('drag-over'));
+    ghost.style.display='none';el.classList.remove('dragging');
+    if(dz)handleDrop(parseInt(dz.dataset.slotIdx),touchDragging.ri);touchDragging=null;},{passive:false});}
+
+function handleDrop(si,ri){
+  const dz=document.querySelector(`.drop-zone[data-slot-idx="${si}"]`);
+  const card=document.querySelector(`.drag-card[data-slot-idx="${si}"]`);
+  const chip=document.querySelector(`.def-chip[data-round-idx="${ri}"]`);
+  if(!dz||!card||!chip||chip.style.pointerEvents==='none')return;
+  if(dz.classList.contains('matched-green'))return;
+  const ok=(ri===si);
+  if(ok){
+    right++;score+=10;matchedCount++;streak++;if(streak>maxStreak)maxStreak=streak;
+    if(timeLeft>0){const b=Math.floor(timeLeft/10)*2;if(b>0){score+=b;showBonusPopup('+'+b+' bónus ⚡');playBonus();}}
+    if(streak>=3)showComboPopup(streak);
+    dz.textContent='✓ '+curPairs[ri].def.substring(0,40)+'…';dz.classList.add('matched-green');
+    chip.style.transition='all .3s';chip.style.opacity='0';chip.style.transform='scale(0.8)';
+    chip.style.pointerEvents='none';setTimeout(()=>chip.style.display='none',300);
+    card.classList.add('anim-match');setTimeout(()=>card.classList.remove('anim-match'),450);
+    playOK();vbCorrect();
+    if(matchedCount===curPairs.length)setTimeout(()=>{stopTimer();completeTheme();},700);
+  } else {
+    wrong++;score=Math.max(0,score-3);streak=0;
+    dz.classList.add('matched-red');setTimeout(()=>dz.classList.remove('matched-red'),600);
+    card.classList.add('anim-shake');setTimeout(()=>card.classList.remove('anim-shake'),400);
+    playErr();vbWrong();
+  }
+  updateDragStats();updateProgress();}
+
+function completeTheme(){
+  const name=themeOrder[curThemeIdx];
+  themeCompleted[name]=true;
+  document.querySelector(`.theme-btn[data-theme="${name}"]`)?.classList.add('done');
+  const allDone=themeOrder.every(t=>themeCompleted[t]);
+  const acc=Math.round((right/(right+wrong||1))*100);
+  document.getElementById('resultBanner').style.display='block';
+  document.getElementById('resultTitle').textContent=allDone?'🏆 Parabéns! Todos os temas completos!':'🎉 Tema completo!';
+  document.getElementById('resultText').textContent=`${right} certas · ${wrong} erros · ${acc}% precisão · ${score} pts`;
+  launchConfetti(allDone?100:50);playWin();
+  if(allDone){
+    document.getElementById('btnNext').style.display='none';
+    document.getElementById('btnStartQuiz').style.display='inline-block';
+    vbSay('Fantástico! Completaste tudo! Faz o Quiz Final! 🏆');
+  } else {
+    document.getElementById('btnNext').style.display='inline-block';
+    vbSay('Excelente! Passa ao próximo tema! 🚀');
+  }
+}
+
+function updateDragStats(){
+  [['statScore',score],['statRight',right],['statWrong',wrong],['statStreak',streak]].forEach(([id,val])=>{
+    const el=document.getElementById(id);
+    if(el&&el.textContent!=String(val)){el.textContent=val;el.classList.add('bump');setTimeout(()=>el.classList.remove('bump'),300);}});
+}
+function updateProgress(){
+  const tot=themeOrder.length*4;
+  const done=Object.values(themeCompleted).filter(Boolean).length*4+matchedCount;
+  document.getElementById('progressBar').style.width=(done/tot*100)+'%';}
+
+// ══ TIMER ════════════════════════════════════════════════
+function startTimer(){
+  clearInterval(timerInterval);timeLeft=timerMax;updateTimerUI();
+  timerInterval=setInterval(()=>{timeLeft--;updateTimerUI();if(timeLeft<=0){clearInterval(timerInterval);onTimerEnd();}},1000);}
+function stopTimer(){clearInterval(timerInterval);}
+function updateTimerUI(){
+  const fill=document.getElementById('timerFill');
+  const lbl=document.getElementById('timerLabel');
+  if(!fill||!lbl)return;
+  fill.style.width=(timeLeft/timerMax*100)+'%';
+  fill.classList.toggle('warning',timeLeft<=15);
+  lbl.textContent=timeLeft+'s';lbl.classList.toggle('urgent',timeLeft<=10);}
+function onTimerEnd(){
+  document.querySelectorAll('.drop-zone:not(.matched-green)').forEach(dz=>dz.classList.add('matched-red'));
+  wrong+=curPairs.length-matchedCount;updateDragStats();
+  vbSay('Tempo esgotado! ⏰ Tenta outra vez!');playErr();
+  setTimeout(completeTheme,1000);}
+
+// ══ HINT ════════════════════════════════════════════════
+function showHint(){
+  if(hintsLeft<=0)return;
+  const unmatched=curPairs.filter((_,i)=>{const dz=document.querySelector(`.drop-zone[data-slot-idx="${i}"]`);return dz&&!dz.classList.contains('matched-green');});
+  if(!unmatched.length)return;
+  const p=unmatched[~~(Math.random()*unmatched.length)];
+  document.getElementById('hintTermLabel').textContent=p.emoji+' '+p.term;
+  document.getElementById('hintText').textContent=p.hint||p.def;
+  document.getElementById('hintModal').classList.add('open');
+  const idx=curPairs.indexOf(p);
+  const card=document.querySelector(`.drag-card[data-slot-idx="${idx}"]`);
+  if(card){card.classList.add('hint-glow');setTimeout(()=>card.classList.remove('hint-glow'),4000);}
+  hintsLeft--;document.getElementById('hintBadge').textContent=hintsLeft;
+  if(hintsLeft===0)document.getElementById('hintBtn').setAttribute('disabled','');
+  vbSay('Aqui tens uma dica! 💡 Usa-as com sabedoria!');}
+function closeHint(){document.getElementById('hintModal').classList.remove('open');}
+
+// ══ VANBERTO ════════════════════════════════════════════
+const VB_IDLE=['Arrasta a definição para o lugar certo! 🎯','Nunca partilhes dados pessoais online! 🔒','Fala com um adulto se vires algo estranho! 👨‍👩‍👧','Cada acerto vale 10 pontos! ⭐','Tens dúvidas? Usa uma dica! 💡','Atenção ao temporizador! ⏱️'];
+const VB_OK=['Muito bem! 🎉','Boa! ⭐','Correto! 🏆','Excelente! 👏','Fantástico! 🌟'];
+const VB_ERR=['Ops! Tenta outra vez! 😅','Quase! Não desistas! 💪','Hmm, não é essa! 🤔'];
+let vbTimer=null;
+function vbSay(msg){const el=document.getElementById('vbBalloon');if(el)el.innerHTML=msg;clearTimeout(vbTimer);vbTimer=setTimeout(()=>{if(el)el.innerHTML=VB_IDLE[~~(Math.random()*VB_IDLE.length)];},4500);}
+function vbCorrect(){vbSay(VB_OK[~~(Math.random()*VB_OK.length)]);const r=document.getElementById('vbRobot');if(r){r.style.animation='vbDance .8s ease';setTimeout(()=>r.style.animation='vbFloat 3s ease-in-out infinite',850);}}
+function vbWrong(){vbSay(VB_ERR[~~(Math.random()*VB_ERR.length)]);const r=document.getElementById('vbRobot');if(r){r.style.animation='vbShake .4s ease';setTimeout(()=>r.style.animation='vbFloat 3s ease-in-out infinite',450);}}
+setInterval(()=>{const el=document.getElementById('vbBalloon');if(el&&document.getElementById('dragApp').style.display!=='none')el.innerHTML=VB_IDLE[~~(Math.random()*VB_IDLE.length)];},7000);
+
+// ══ POPUPS ════════════════════════════════════════════
+function showComboPopup(n){const msgs=['🔥 Combo!','🔥🔥 Fantástico!','⚡ INCRÍVEL!','🌟 LENDÁRIO!'];
+  const el=document.getElementById('comboPopup');el.style.color=n>=5?'#FFD600':'#ff9500';
+  el.textContent=(msgs[Math.min(n-3,3)]||'🔥 Combo!')+' x'+n;el.style.display='block';setTimeout(()=>el.style.display='none',780);}
+function showBonusPopup(msg){const el=document.getElementById('bonusPopup');el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',900);}
+
+// ══ CONFETTI ════════════════════════════════════════════
+function launchConfetti(n=60){
+  const cols=['#FFD600','#22d45e','#38b2f5','#a855f7','#ff6b35','#ff4f6a','#fff'];
+  for(let i=0;i<n;i++){const p=document.createElement('div');p.className='confetti-piece';
+    p.style.cssText=`left:${Math.random()*100}vw;top:-20px;background:${cols[~~(Math.random()*cols.length)]};
+      width:${6+Math.random()*8}px;height:${6+Math.random()*8}px;
+      border-radius:${Math.random()>.5?'50%':'2px'};
+      animation-duration:${1.8+Math.random()*1.5}s;animation-delay:${Math.random()*.5}s;`;
+    document.body.appendChild(p);setTimeout(()=>p.remove(),3500);}}
+
+// ══ QUIZ (após arrastar) ════════════════════════════════
+function startDragQuiz(){
+  quizQs=[];qCatScores={};
+  themeOrder.forEach(t=>{qCatScores[t]={correct:0,total:0};
+    quizQs.push(...shuffle([...QUIZ_BANK[t]]).slice(0,4).map(q=>({...q,cat:t})));});
+  shuffle(quizQs);qCur=0;qScore=0;
+  document.getElementById('quizSection').style.display='block';
+  document.getElementById('quizResult').style.display='none';
+  document.getElementById('btnArea').style.display='none';
+  document.getElementById('resultBanner').style.display='none';
+  document.getElementById('quizSection').scrollIntoView({behavior:'smooth',block:'start'});
+  vbSay('Quiz Final! Mostra o que aprendeste! 🧠💪');
+  renderDragQuizQ();}
+function catLabel(c){return c==='cibercrime'?'🎣 Cibercrime':c==='malware'?'🦠 Malware':'⚠️ Perigos Digitais';}
+function renderDragQuizQ(){
+  const q=quizQs[qCur];
+  const pct=(qCur/quizQs.length*100).toFixed(0);
+  document.getElementById('qProgress').style.width=pct+'%';
+  document.getElementById('qLabel').textContent=`Pergunta ${qCur+1} de ${quizQs.length}`;
+  document.getElementById('qScoreLive').textContent=qScore+' correta'+(qScore!==1?'s':'');
+  document.getElementById('qBadge').textContent=catLabel(q.cat);
+  document.getElementById('qText').textContent=q.q;
+  document.getElementById('qFeedback').style.display='none';document.getElementById('btnQNext').style.display='none';
+  const opts=document.getElementById('qOptions');opts.innerHTML='';
+  q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='quiz-opt';b.textContent=o;
+    b.style.animation='cardIn .3s ease both';b.style.animationDelay=(i*.06)+'s';
+    b.onclick=()=>answerDragQ(i);opts.appendChild(b);});}
+function answerDragQ(idx){
+  const q=quizQs[qCur];const btns=document.querySelectorAll('#qOptions .quiz-opt');
+  btns.forEach(b=>b.disabled=true);btns[q.ans].classList.add('correct');
+  qCatScores[q.cat].total++;
+  const fb=document.getElementById('qFeedback');
+  if(idx===q.ans){qScore++;qCatScores[q.cat].correct++;fb.className='quiz-feedback correct';fb.textContent='✅ Correto! '+q.exp;
+    document.getElementById('qScoreLive').textContent=qScore+' correta'+(qScore!==1?'s':'');playOK();vbCorrect();}
+  else{btns[idx].classList.add('wrong');fb.className='quiz-feedback wrong';fb.textContent='❌ Incorreto. '+q.exp;playErr();vbWrong();}
+  fb.style.display='block';
+  const nb=document.getElementById('btnQNext');nb.style.display='inline-block';
+  nb.textContent=qCur<quizQs.length-1?'Próxima →':'Ver Resultado 🏆';}
+function nextQQuestion(){qCur++;if(qCur>=quizQs.length){showDragQuizResult();return;}renderDragQuizQ();}
+function showDragQuizResult(){
+  document.getElementById('quizSection').style.display='none';document.getElementById('quizResult').style.display='block';
+  document.getElementById('quizResult').scrollIntoView({behavior:'smooth',block:'start'});
+  const pct=Math.round(qScore/quizQs.length*100);
+  document.getElementById('qScoreBig').textContent=qScore+'/'+quizQs.length;
+  document.getElementById('qScoreSub').textContent=pct+'% de respostas corretas';
+  document.getElementById('qScoreMsg').textContent=pct>=90?'🏆 Excelente! És um especialista!':pct>=70?'👏 Muito bem!':pct>=50?'👍 Razoável! Podes melhorar!':'📚 Revê os temas e tenta outra vez!';
+  const cd=document.getElementById('catScores');cd.innerHTML='';
+  themeOrder.forEach(t=>{const d=qCatScores[t];if(!d||!d.total)return;const p=Math.round(d.correct/d.total*100);
+    const col=p>=75?'var(--green)':p>=50?'var(--blue)':'var(--red)';
+    cd.innerHTML+=`<div class="cat-row"><div class="cat-row-label">${catLabel(t)}</div>
+      <div class="cat-bar-wrap"><div class="cat-bar-fill" style="width:0%;background:${col}" data-pct="${p}"></div></div>
+      <div class="cat-pct">${p}%</div></div>`;});
+  setTimeout(()=>document.querySelectorAll('.cat-bar-fill').forEach(b=>b.style.width=b.dataset.pct+'%'),100);
+  const badges=[
+    {label:'🎣 Detetive Digital',earned:qCatScores.cibercrime?.correct>=Math.ceil((qCatScores.cibercrime?.total||0)*.75)},
+    {label:'🦠 Caçador de Vírus',earned:qCatScores.malware?.correct>=Math.ceil((qCatScores.malware?.total||0)*.75)},
+    {label:'🛡️ Guardião Online',earned:qCatScores.perigos?.correct>=Math.ceil((qCatScores.perigos?.total||0)*.75)},
+    {label:'⭐ Mestre da Segurança',earned:pct>=90},{label:'🔥 Série Máxima',earned:maxStreak>=4},
+  ];
+  document.getElementById('qBadges').innerHTML=badges.map((b,i)=>
+    `<span class="badge ${b.earned?'earned':''}" style="animation-delay:${i*.1}s">${b.label}</span>`).join('');
+  if(pct>=90){launchConfetti(120);playWin();}
+  vbSay(pct>=90?'INCRÍVEL! Conquistaste as medalhas! 🏆🌟':pct>=70?'Muito bem! 👏':'Não desistas! 💪📚');}
+function restartQuizInDrag(){startDragQuiz();}
+
+// ══ QUIZ STANDALONE (modo "Tudo") ═══════════════════════
+function startStandaloneQuiz(){
+  document.getElementById('saQuizResult').style.display='none';
+  document.getElementById('btnStartSA').style.display='none';
+  document.getElementById('saQuizSection').style.display='block';
+  saCatScores={};saQs=[];
+  const modes=saMode==='all'?themeOrder:[saMode];
+  modes.forEach(t=>{saCatScores[t]={correct:0,total:0};
+    saQs.push(...shuffle([...QUIZ_BANK[t]]).map(q=>({...q,cat:t})));});
+  shuffle(saQs);saQCur=0;saQScore=0;
+  renderSAQuestion();}
+function renderSAQuestion(){
+  const q=saQs[saQCur];
+  const pct=(saQCur/saQs.length*100).toFixed(0);
+  document.getElementById('saQProgress').style.width=pct+'%';
+  document.getElementById('saQLabel').textContent=`Pergunta ${saQCur+1} de ${saQs.length}`;
+  document.getElementById('saQScore').textContent=saQScore+' certa'+(saQScore!==1?'s':'');
+  document.getElementById('saQBadge').textContent=catLabel(q.cat);
+  document.getElementById('saQText').textContent=q.q;
+  document.getElementById('saQFeedback').style.display='none';document.getElementById('saQNext').style.display='none';
+  const opts=document.getElementById('saQOptions');opts.innerHTML='';
+  q.opts.forEach((o,i)=>{const b=document.createElement('button');b.className='quiz-opt';b.textContent=o;
+    b.style.animation='cardIn .3s ease both';b.style.animationDelay=(i*.06)+'s';
+    b.onclick=()=>answerSA(i);opts.appendChild(b);});}
+function answerSA(idx){
+  const q=saQs[saQCur];const btns=document.querySelectorAll('#saQOptions .quiz-opt');
+  btns.forEach(b=>b.disabled=true);btns[q.ans].classList.add('correct');
+  saCatScores[q.cat].total++;
+  const fb=document.getElementById('saQFeedback');
+  if(idx===q.ans){saQScore++;saCatScores[q.cat].correct++;fb.className='quiz-feedback correct';fb.textContent='✅ Correto! '+q.exp;
+    document.getElementById('saQScore').textContent=saQScore+' certa'+(saQScore!==1?'s':'');playOK();}
+  else{btns[idx].classList.add('wrong');fb.className='quiz-feedback wrong';fb.textContent='❌ Incorreto. '+q.exp;playErr();}
+  fb.style.display='block';
+  const nb=document.getElementById('saQNext');nb.style.display='inline-block';
+  nb.textContent=saQCur<saQs.length-1?'Próxima →':'Ver Resultado 🏆';}
+function saNextQ(){saQCur++;if(saQCur>=saQs.length){showSAResult();return;}renderSAQuestion();}
+function showSAResult(){
+  document.getElementById('saQuizSection').style.display='none';
+  document.getElementById('saQuizResult').style.display='block';
+  const pct=Math.round(saQScore/saQs.length*100);
+  document.getElementById('saScoreBig').textContent=saQScore+'/'+saQs.length;
+  document.getElementById('saScoreSub').textContent=pct+'% de respostas corretas';
+  document.getElementById('saScoreMsg').textContent=pct>=90?'🏆 Excelente! És um especialista em Segurança Digital!':pct>=70?'👏 Muito bem! Tens bons conhecimentos!':pct>=50?'👍 Razoável! Podes melhorar!':'📚 Revê os cartazes e tenta outra vez!';
+  const cd=document.getElementById('saCatScores');cd.innerHTML='';
+  const usedThemes=saMode==='all'?themeOrder:[saMode];
+  usedThemes.forEach(t=>{const d=saCatScores[t];if(!d||!d.total)return;const p=Math.round(d.correct/d.total*100);
+    const col=p>=75?'var(--green)':p>=50?'var(--blue)':'var(--red)';
+    cd.innerHTML+=`<div class="cat-row"><div class="cat-row-label">${catLabel(t)}</div>
+      <div class="cat-bar-wrap"><div class="cat-bar-fill" style="width:0%;background:${col}" data-pct="${p}"></div></div>
+      <div class="cat-pct">${p}%</div></div>`;});
+  setTimeout(()=>document.querySelectorAll('.cat-bar-fill').forEach(b=>b.style.width=b.dataset.pct+'%'),100);
+  const allBadges=[
+    {label:'🎣 Detetive Digital',earned:(saCatScores.cibercrime?.correct||0)>=Math.ceil((saCatScores.cibercrime?.total||0)*.75)},
+    {label:'🦠 Caçador de Vírus',earned:(saCatScores.malware?.correct||0)>=Math.ceil((saCatScores.malware?.total||0)*.75)},
+    {label:'🛡️ Guardião Online',earned:(saCatScores.perigos?.correct||0)>=Math.ceil((saCatScores.perigos?.total||0)*.75)},
+    {label:'⭐ Mestre da Segurança',earned:pct>=90},
+  ].filter(b=>{ // só mostrar badges dos modos jogados
+    if(b.label.includes('Detetive'))return saMode==='all'||saMode==='cibercrime';
+    if(b.label.includes('Caçador'))return saMode==='all'||saMode==='malware';
+    if(b.label.includes('Guardião'))return saMode==='all'||saMode==='perigos';
+    return true;});
+  document.getElementById('saBadges').innerHTML=allBadges.map((b,i)=>
+    `<span class="badge ${b.earned?'earned':''}" style="animation-delay:${i*.1}s">${b.label}</span>`).join('');
+  if(pct>=90){launchConfetti(120);playWin();}
+  document.getElementById('saQuizResult').scrollIntoView({behavior:'smooth',block:'start'});}
+
+// ══ UTILS ════════════════════════════════════════════════
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=~~(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+
+// ══ INIT ════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded',()=>{
+  // iOS AudioContext unlock on first touch
+  document.addEventListener('touchstart',()=>{
+    if(audioCtx&&audioCtx.state==='suspended') audioCtx.resume();
+  },{once:true});
+  ghost=document.getElementById('dragGhost');
+  document.getElementById('hintModal').addEventListener('click',e=>{if(e.target===document.getElementById('hintModal'))closeHint();});
+  initMenu();
+});
+</script>
+</body>
+</html>
